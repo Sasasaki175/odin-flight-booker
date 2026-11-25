@@ -5,6 +5,8 @@ class Flight < ApplicationRecord
   has_many :bookings
   has_many :passengers, through: :bookings
 
+  validates :start, presence: true
+
   def flight_date_formatted
     start.strftime("%Y-%m-%d")
   end
