@@ -16,6 +16,10 @@ class BookingsController < ApplicationController
 
     respond_to do |format|
       if @booking.save
+        @booking.passengers.each do |passenger|
+          PassengerMailer.with(passenger: passenger).confirmation_email.deliver_later
+        end
+        
         format.html { redirect_to @booking, notice: "Flight successfully booked." }
         format.json { render :show, status: :created, location: @booking }
       else
